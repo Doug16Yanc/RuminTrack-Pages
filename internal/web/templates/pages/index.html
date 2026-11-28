@@ -1,0 +1,246 @@
+{{define "content"}}
+<section id="inicio" class="section hero">
+    <div class="container grade">
+        <div>
+            <h1>Cada animal identificado. Cada movimentação registrada.</h1>
+            <p class="suave">O RuminTrack reúne cadastro, sanidade, reprodução e GTA de bovinos, caprinos e ovinos em um só lugar, para o produtor provar a origem do rebanho sem papelada espalhada.</p>
+            <div class="acoes">
+                <a class="btn btn-primary" href="#recursos">Conhecer os recursos</a>
+            </div>
+        </div>
+        <div class="brinco-area" aria-hidden="true">
+            <img class="animal" src="/static/images/vaca.png">
+            <div class="brinco">
+                <span class="furo"></span>
+                <span class="pais">BR</span>
+                <span class="numero">076 412<br>0093</span>
+                <span class="rfid">RFID</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="numeros" aria-label="Destaques">
+    <div class="container">
+        {{range .Numeros}}<div><strong>{{.Valor}}</strong><span>{{.Rotulo}}</span></div>{{end}}
+    </div>
+</section>
+
+<section id="recursos" class="section recursos">
+    <div class="container">
+        <h2>O que o sistema controla</h2>
+        <ul class="lista">
+            {{range .Recursos}}
+            <li>
+                {{if .Icone}}<img class="icone" src="/static/icons/recursos/{{.Icone}}.svg" alt="" width="44" height="44">{{end}}
+                <h3>{{.Titulo}}</h3>
+                <p class="suave">{{.Texto}}</p>
+            </li>
+            {{end}}
+        </ul>
+    </div>
+</section>
+
+<section id="como-funciona" class="section">
+    <div class="container">
+        <h2>Como funciona</h2>
+        <ol class="passos">
+            {{range $i, $p := .Passos}}
+            <li>
+                <span class="n">{{inc $i}}</span>
+                <div><h3>{{$p.Titulo}}</h3><p class="suave">{{$p.Texto}}</p></div>
+            </li>
+            {{end}}
+        </ol>
+    </div>
+</section>
+
+<section id="tecnologia" class="section tecnologia">
+    <div class="container">
+        <h2>Tecnologia por trás do sistema</h2>
+        <p class="suave">Ferramentas consolidadas, escolhidas para dar segurança aos dados do rebanho.</p>
+        <ul class="tech-grid">
+            {{range .Tecnologias}}
+            <li>
+                <img class="tech-icone" src="/static/icons/tech/{{.Icone}}.svg" alt="" width="48" height="48">
+                <h3>{{.Titulo}}</h3>
+                <p class="suave">{{.Texto}}</p>
+            </li>
+            {{end}}
+        </ul>
+    </div>
+</section>
+
+<section id="modelo" class="section modelo">
+    <div class="container">
+        <h2>Modelo de dados</h2>
+        <p class="suave">Tudo gira em torno do animal. Cada pesagem, tratamento, movimentação e GTA fica ligado ao seu histórico, e cada animal pertence a uma propriedade com usuários e permissões definidos.</p>
+
+        <div class="diagrama">
+            <svg class="svg-modelo" viewBox="0 0 1040 540" role="img" aria-labelledby="mdl-t mdl-d">
+                <title id="mdl-t">Modelo de dados do RuminTrack</title>
+                <desc id="mdl-d">O usuário se vincula a uma propriedade, que hospeda animais. O animal concentra identificação, pesagens, sanidade, exames, reprodução, movimentações, produção, lotes e abate.</desc>
+                <defs>
+                    <marker id="ponta" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="8" markerHeight="8"><circle class="ponta" cx="4" cy="4" r="3"/></marker>
+                    <linearGradient id="g-no" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#18291f"/>
+                        <stop offset="1" stop-color="#101c15"/>
+                    </linearGradient>
+                    <linearGradient id="g-central" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#3b7a52"/>
+                        <stop offset="1" stop-color="#1d4430"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- anéis do animal -->
+                <g class="aneis" aria-hidden="true">
+                    <circle class="anel anel-1" cx="530" cy="270" r="92"/>
+                    <circle class="anel anel-2" cx="530" cy="270" r="92"/>
+                </g>
+
+                <!-- ligações -->
+                <path class="liga" d="M130 270H200" marker-end="url(#ponta)"/>
+                <path class="liga" d="M340 270H440" marker-end="url(#ponta)"/>
+                <path class="liga" d="M270 152V244" marker-end="url(#ponta)"/>
+                <path class="liga" d="M270 296V388" marker-end="url(#ponta)"/>
+                <path class="liga" d="M340 414C400 414 390 300 440 300" marker-end="url(#ponta)"/>
+                <g>
+                    <path class="liga liga-fluxo g-id"      d="M620 270C690 270 690 62 760 62"/>
+                    <path class="liga liga-fluxo g-id"      d="M620 270C690 270 690 114 760 114"/>
+                    <path class="liga liga-fluxo g-saude"   d="M620 270C690 270 690 166 760 166"/>
+                    <path class="liga liga-fluxo g-saude"   d="M620 270C690 270 690 218 760 218"/>
+                    <path class="liga liga-fluxo g-manejo"  d="M620 270H760"/>
+                    <path class="liga liga-fluxo g-manejo"  d="M620 270C690 270 690 322 760 322"/>
+                    <path class="liga liga-fluxo g-manejo"  d="M620 270C690 270 690 374 760 374"/>
+                    <path class="liga liga-fluxo g-transito" d="M620 270C690 270 690 426 760 426"/>
+                    <path class="liga liga-fluxo g-transito" d="M620 270C690 270 690 478 760 478"/>
+                </g>
+
+                <text class="rotulo" x="165" y="262" text-anchor="middle">vínculo</text>
+                <text class="rotulo" x="390" y="262" text-anchor="middle">hospeda</text>
+                <text class="rotulo" x="280" y="206">alertas</text>
+                <text class="rotulo" x="280" y="346">contém</text>
+                <text class="rotulo" x="404" y="364">aloca</text>
+
+                <!-- lado esquerdo -->
+                <g class="no"><rect x="10" y="244" width="120" height="52" rx="12"/><text class="t" x="70" y="266" text-anchor="middle">Usuário</text><text class="s" x="70" y="283" text-anchor="middle">produtor / equipe</text></g>
+                <g class="no"><rect x="200" y="244" width="140" height="52" rx="12"/><text class="t" x="270" y="266" text-anchor="middle">Propriedade</text><text class="s" x="270" y="283" text-anchor="middle">fazenda ou sítio</text></g>
+                <g class="no"><rect x="200" y="100" width="140" height="52" rx="12"/><text class="t" x="270" y="122" text-anchor="middle">Clima</text><text class="s" x="270" y="139" text-anchor="middle">previsão e alertas</text></g>
+                <g class="no"><rect x="200" y="388" width="140" height="52" rx="12"/><text class="t" x="270" y="410" text-anchor="middle">Talhão</text><text class="s" x="270" y="427" text-anchor="middle">pastos e forrageiras</text></g>
+
+                <!-- centro -->
+                <g class="no no-central"><rect x="440" y="228" width="180" height="84" rx="16"/><text class="t" x="530" y="266" text-anchor="middle">Animal</text><text class="s" x="530" y="287" text-anchor="middle">cadastro único por espécie</text></g>
+                <g class="pilula"><rect x="440" y="320" width="54" height="24" rx="12"/><text x="467" y="336" text-anchor="middle">Bovino</text></g>
+                <g class="pilula"><rect x="503" y="320" width="54" height="24" rx="12"/><text x="530" y="336" text-anchor="middle">Caprino</text></g>
+                <g class="pilula"><rect x="566" y="320" width="54" height="24" rx="12"/><text x="593" y="336" text-anchor="middle">Ovino</text></g>
+
+                <!-- históricos do animal, agrupados por cor -->
+                <g class="no hist g-id"><rect x="760" y="40" width="260" height="44" rx="10"/><circle class="marca-no" cx="777" cy="62" r="4"/><text class="t" x="792" y="59">Identificação</text><text class="s" x="792" y="75">brinco, RFID, SISBOV, microchip</text></g>
+                <g class="no hist g-id"><rect x="760" y="92" width="260" height="44" rx="10"/><circle class="marca-no" cx="777" cy="114" r="4"/><text class="t" x="792" y="111">Genealogia e reprodução</text><text class="s" x="792" y="127">cobertura, partos e linhagem</text></g>
+                <g class="no hist g-saude"><rect x="760" y="144" width="260" height="44" rx="10"/><circle class="marca-no" cx="777" cy="166" r="4"/><text class="t" x="792" y="163">Sanidade</text><text class="s" x="792" y="179">ocorrências, tratamentos, carências</text></g>
+                <g class="no hist g-saude"><rect x="760" y="196" width="260" height="44" rx="10"/><circle class="marca-no" cx="777" cy="218" r="4"/><text class="t" x="792" y="215">Exames</text><text class="s" x="792" y="231">brucelose, tuberculose, CAE e outros</text></g>
+                <g class="no hist g-manejo"><rect x="760" y="248" width="260" height="44" rx="10"/><circle class="marca-no" cx="777" cy="270" r="4"/><text class="t" x="792" y="267">Pesagens</text><text class="s" x="792" y="283">ganho de peso e desmame</text></g>
+                <g class="no hist g-manejo"><rect x="760" y="300" width="260" height="44" rx="10"/><circle class="marca-no" cx="777" cy="322" r="4"/><text class="t" x="792" y="319">Produção</text><text class="s" x="792" y="335">leite, lã e couro</text></g>
+                <g class="no hist g-manejo"><rect x="760" y="352" width="260" height="44" rx="10"/><circle class="marca-no" cx="777" cy="374" r="4"/><text class="t" x="792" y="371">Lotes e insumos</text><text class="s" x="792" y="387">lotes de manejo e insumos</text></g>
+                <g class="no hist g-transito"><rect x="760" y="404" width="260" height="44" rx="10"/><circle class="marca-no" cx="777" cy="426" r="4"/><text class="t" x="792" y="423">Movimentações e GTA</text><text class="s" x="792" y="439">compra, venda e transferência</text></g>
+                <g class="no hist g-transito"><rect x="760" y="456" width="260" height="44" rx="10"/><circle class="marca-no" cx="777" cy="478" r="4"/><text class="t" x="792" y="475">Abate e descarte</text><text class="s" x="792" y="491">encerra o ciclo do animal</text></g>
+            </svg>
+        </div>
+
+        <ul class="legenda" aria-label="Legenda das cores">
+            <li class="g-id"><i></i>Identidade e reprodução</li>
+            <li class="g-saude"><i></i>Saúde</li>
+            <li class="g-manejo"><i></i>Manejo e produção</li>
+            <li class="g-transito"><i></i>Trânsito e encerramento</li>
+        </ul>
+        <p class="legenda-nota suave">Visão simplificada: as linhas tracejadas são históricos ligados a cada animal.</p>
+
+        <ul class="dominios">
+            {{range .Dominios}}
+            <li>
+                <h3>{{.Titulo}}</h3>
+                <p class="suave">{{.Texto}}</p>
+                <ul class="chips">{{range .Entidades}}<li>{{.}}</li>{{end}}</ul>
+            </li>
+            {{end}}
+        </ul>
+    </div>
+</section>
+
+<section id="instituicao" class="section instituicao">
+    <div class="container">
+        <h2>De onde vem o RuminTrack</h2>
+        <p class="suave">O projeto cresce dentro de uma instituição pública de ensino e de um grupo de pesquisa voltado à realidade do semiárido, onde a criação de caprinos e ovinos faz parte do dia a dia de muitas famílias.</p>
+
+        <ul class="inst-grade">
+            <li>
+                <div class="inst-topo">
+                    <span class="inst-sigla" aria-hidden="true">IFCE</span>
+                    <div>
+                        <h3>IFCE Campus Boa Viagem</h3>
+                        <span class="inst-papel suave">Instituição de ensino</span>
+                    </div>
+                </div>
+                <p class="suave">O Instituto Federal de Educação, Ciência e Tecnologia do Ceará, no campus de Boa Viagem, no sertão central cearense, é onde o RuminTrack nasceu como projeto de iniciação científica, com orientação acadêmica.</p>
+                <ul class="chips">
+                    <li>Ensino</li>
+                    <li>Pesquisa</li>
+                    <li>Extensão</li>
+                </ul>
+            </li>
+
+            <li>
+                <div class="inst-topo">
+                    <span class="inst-sigla" aria-hidden="true">GETESA</span>
+                    <div>
+                        <h3>GETESA</h3>
+                        <span class="inst-papel suave">Grupo de Pesquisa em Tecnologias Aplicadas ao Desenvolvimento do Semiárido</span>
+                    </div>
+                </div>
+                <p class="suave">É nesse ambiente que o projeto encontra o problema que quer resolver: dar ao produtor da região ferramentas simples para organizar o rebanho e comprovar sua origem.</p>
+                <ul class="chips">
+                    <li>Semiárido</li>
+                    <li>Tecnologia aplicada</li>
+                    <li>Pesquisa</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<section id="sobre" class="section sobre">
+    <div class="container sobre-grade">
+        <div class="sobre-card">
+            <h2>Sobre o projeto</h2>
+
+            <p class="sobre-lead">O RuminTrack nasceu como projeto de iniciação científica, com orientação acadêmica, a partir de uma pergunta simples: como o pequeno e o médio produtor podem provar a origem do próprio rebanho sem depender de papel espalhado?</p>
+
+            <p>Quem cria bovinos, caprinos ou ovinos em escala menor costuma ficar com o caderno e a memória. A vacina vence sem aviso, o resultado do exame se perde e a GTA vira correria na hora da venda.</p>
+            <p>O sistema reúne no histórico de cada animal o que hoje fica separado: identificação, pesagens, sanidade, exames, reprodução e movimentações. Assim o produtor responde de onde o animal veio, por onde passou e o que recebeu, em poucos cliques.</p>
+
+            <ul class="sobre-pontos">
+                <li>
+                    <h3>Feito para o produtor</h3>
+                    <p>Linguagem do campo e fluxos curtos, pensados para quem não tem equipe de TI.</p>
+                </li>
+                <li>
+                    <h3>Origem acadêmica</h3>
+                    <p>Orientação científica desde a concepção, com foco em resolver um problema real do campo.</p>
+                </li>
+                <li>
+                    <h3>Em validação</h3>
+                    <p>Esta página é apenas uma apresentação: o sistema está em fase de homologação.</p>
+                </li>
+            </ul>
+
+            <div class="sobre-rodape">
+                <span class="status"><i aria-hidden="true"></i>Em homologação</span>
+            </div>
+        </div>
+
+        <figure class="sobre-foto">
+            <img src="/static/images/sobre.png" alt="Produtor rural conferindo o brinco de uma ovelha em um curral de terra batida, ao entardecer" width="800" height="1000" loading="lazy">
+        </figure>
+    </div>
+</section>
+{{end}}

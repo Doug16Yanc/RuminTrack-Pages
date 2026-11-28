@@ -1,0 +1,17 @@
+.idea/
+.vscode/
+*.iml
+
+/server
+/build
+*.exe
+
+.env
+.env.*
+
+.DS_Store
+Thumbs.db
+
+tmp/
+*.log
+
