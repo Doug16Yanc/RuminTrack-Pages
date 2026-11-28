@@ -2,7 +2,7 @@
 
 Página de apresentação do **RuminTrack**, sistema de rastreabilidade e manejo de bovinos, caprinos e ovinos para o pequeno e o médio produtor.
 
-O RuminTrack nasceu como projeto de iniciação científica no **IFCE Campus Boa Viagem**, junto ao **GETESA** (Grupo de Pesquisa em Tecnologias Aplicadas ao Desenvolvimento do Semiárido). Este repositório contém apenas o site de apresentação, não o sistema em si, que está em fase de homologação.
+O RuminTrack nasceu como projeto de iniciação científica no **IFCE Campus Boa Viagem**, junto ao **LISA** (Laboratório de Inovação para Desenvolvimento do Semiárido). Este repositório contém apenas o site de apresentação, não o sistema em si, que está em fase de homologação.
 
 ## Como funciona
 
